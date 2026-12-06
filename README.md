@@ -37,13 +37,13 @@ The sources are split across `specification.c4`, `model*.c4`, `views.c4`, `flows
 ## Requirements
 
 - Node.js 22.23.3 or newer
-- npm
+- pnpm
 
 ## Getting Started
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open http://localhost:5173/ to browse the architecture diagrams.
@@ -51,9 +51,9 @@ Open http://localhost:5173/ to browse the architecture diagrams.
 ## Commands
 
 ```bash
-npm run dev       # Start the interactive local website
-npm run build     # Build the static site into dist/
-npm run validate  # Validate the LikeC4 model
+pnpm dev       # Start the interactive local website
+pnpm build     # Build the static site into dist/
+pnpm validate  # Validate the LikeC4 model
 ```
 
 The LikeC4 project name and title are configured in `likec4.config.json`.

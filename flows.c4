@@ -3,7 +3,7 @@ views {
     title 'Flow: Gameplay Proxy Path'
     description 'Every Colyseus gameplay frame flows from the browser through App directly to the single Runtime process owning the room.'
 
-    browser -[colyseus]-> app 'Gameplay connection (signed match ticket)'
+    browser -[colyseus]-> app 'Gameplay connection (one-time match ticket)'
     app -[colyseus]-> runtime 'Proxied to registered owning process'
     runtime -[colyseus]-> app 'Filtered per-player state (StateView)'
     app -[colyseus]-> browser 'Relays game state & events'
@@ -44,7 +44,7 @@ views {
     app.proxy -[http]-> runtime.rooms '4. Reserve Colyseus seat & obtain roomId + processId'
     browser.game.sdk <- app.proxy '5. Return short-lived match ticket & proxy endpoint'
     browser.game.sdk -[colyseus]-> app.proxy '6. Open Colyseus WebSocket with match ticket'
-    app.proxy -[data]-> valkey.routing '7. Verify ticket & resolve processId -> internal endpoint'
+    app.proxy -[data]-> valkey.routing '7. Consume one-time ticket (GETDEL) & resolve processId -> internal endpoint'
     app.proxy -[colyseus]-> runtime.rooms '8. Proxy WebSocket directly to owning Runtime process'
     browser.game.sdk <- runtime.rooms '9. Synchronize filtered game state & process validated actions'
   }

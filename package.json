@@ -1,6 +1,7 @@
 {
   "name": "opengames-architecture",
   "private": true,
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "likec4 start",
     "build": "likec4 build",

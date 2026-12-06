@@ -24,7 +24,7 @@ model {
 
     sdk = component 'Server SDK' {
       #sdk
-      technology '@opengames/server-sdk'
+      technology '@opengames-labs/server-sdk'
       description 'Plugin lifecycle contract, game context, snapshot/restore hooks, and authenticated Runtime API client.'
     }
 
