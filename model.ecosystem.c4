@@ -48,16 +48,16 @@ model {
   }
 
   extend github {
-    catalogs = artifact 'GitHub Catalogs' {
-      technology 'repository.json & games/*.json'
+    catalogs = artifact 'Game Catalogs' {
+      technology 'catalog.json'
       icon tech:github
-      description 'Official and community catalog repositories linking game versions to release URLs, SHA-256 digests, and archive sizes.'
+      description 'Official and community HTTPS catalog feeds (catalog.json) linking game versions to release URLs, SHA-256 digests, and archive sizes.'
     }
 
     releases = artifact 'GitHub Releases' {
       technology '<game>-<version>.tgz'
       icon tech:github
-      description 'Immutable pre-built plugin archives containing manifest.json, client/, optional server/index.mjs, and licenses/. No npm install or source build on the host.'
+      description 'Immutable pre-built plugin archives containing manifest.json, client/, server/index.mjs, and licenses/. No npm install or source build on the host.'
     }
 
     ghcr = artifact 'GHCR OCI Images' {
@@ -71,7 +71,7 @@ model {
 
   // Author & Platform Team workflows
   author -> tooling.client_sdk 'builds client (JS / Godot / Unity)'
-  author -> tooling.server_sdk 'writes authoritative TS rules (multiplayer)'
+  author -> tooling.server_sdk 'writes authoritative TS rules (all games)'
   author -> tooling.adapters 'integrates Unity / Godot'
   author -> tooling.plugin_cli 'validates & packages .tgz release'
   tooling.plugin_cli -[release]-> github.releases 'publishes pre-built .tgz archive'

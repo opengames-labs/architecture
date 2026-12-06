@@ -59,7 +59,7 @@ model {
       sdk = component 'Client SDK' {
         #sdk
         technology '@opengames-labs/client-sdk'
-        description 'Host-Bridge peer providing GameContext, match grants, singleplayer saves, error reporting, and JS/Godot gameplay transport.'
+        description 'Host-Bridge peer providing GameContext, match grants, error reporting, and JS/Godot gameplay transport.'
       }
 
       transport = component 'Colyseus JS SDK' {
@@ -73,11 +73,11 @@ model {
     }
 
     // Two-origin browser trust boundary
-    shell.host -[bridge]-> game.sdk 'Context, match grants, saves & errors' {
+    shell.host -[bridge]-> game.sdk 'Context, match grants & errors' {
       technology 'MessageChannel (validated handshake)'
     }
 
-    game.unity -[bridge]-> shell.host 'Context, match grants & saves' {
+    game.unity -[bridge]-> shell.host 'Context, match grants & errors' {
       technology 'C# / .jslib Host-Bridge adapter'
     }
   }

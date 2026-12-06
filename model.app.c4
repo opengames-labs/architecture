@@ -24,7 +24,7 @@ model {
 
     plugins = component 'Plugin Management' {
       technology 'Catalogs & Releases'
-      description 'Manages registered GitHub catalogs, game versions, admin approvals, and plugin configuration revisions.'
+      description 'Manages registered HTTPS catalogs, game versions, admin approvals, and plugin configuration revisions.'
     }
 
     jobs = component 'Background Jobs' {

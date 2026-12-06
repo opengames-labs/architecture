@@ -4,7 +4,7 @@ model {
   }
 
   admin = actor 'Instance Admin' {
-    description 'Registers GitHub catalogs, installs game versions, and approves server plugins for activation.'
+    description 'Registers HTTPS game catalogs, installs game versions, and approves server plugins for activation.'
   }
 
   operator = actor 'Operator' {
