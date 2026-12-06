@@ -10,19 +10,19 @@ model {
   tooling = system 'OpenGames SDKs & Tooling' {
     description 'Public TypeScript contracts, SDK libraries, engine adapters, and author-side packaging CLI. Libraries and build tools — not additional runtime containers.'
 
-    protocol = package '@opengames/protocol' {
+    protocol = package '@opengames-labs/protocol' {
       #sdk
       technology 'TypeScript / Zod Schemas'
       description 'Versioned message, error, GameContext, and compatibility contracts shared across platform, SDKs, and adapters.'
     }
 
-    client_sdk = package '@opengames/client-sdk' {
+    client_sdk = package '@opengames-labs/client-sdk' {
       #sdk
       technology 'TypeScript / Browser ESM'
       description 'Host-Bridge peer inside the game iframe; wraps @colyseus/sdk for JS and Godot clients.'
     }
 
-    server_sdk = package '@opengames/server-sdk' {
+    server_sdk = package '@opengames-labs/server-sdk' {
       #sdk
       technology 'TypeScript / Node ESM'
       description 'Plugin lifecycle, game context, snapshot/restore hooks, and authenticated Runtime API bindings.'
@@ -34,7 +34,7 @@ model {
       description 'Thin engine bindings connecting Unity Web and Godot Web exports to the OpenGames Host-Bridge.'
     }
 
-    plugin_cli = package '@opengames/plugin-cli' {
+    plugin_cli = package '@opengames-labs/plugin-cli' {
       #sdk
       technology 'CLI (Author / CI only)'
       description 'Validates manifest.json and pre-built exports, builds tar+gzip (.tgz) archives, and computes external SHA-256 and sizeBytes metadata.'

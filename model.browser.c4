@@ -58,7 +58,7 @@ model {
 
       sdk = component 'Client SDK' {
         #sdk
-        technology '@opengames/client-sdk'
+        technology '@opengames-labs/client-sdk'
         description 'Host-Bridge peer providing GameContext, match grants, singleplayer saves, error reporting, and JS/Godot gameplay transport.'
       }
 
