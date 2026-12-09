@@ -36,7 +36,7 @@ The sources are split across `specification.c4`, `model*.c4`, `views.c4`, `flows
 
 ## Requirements
 
-- Node.js 22.23.3 or newer
+- Node.js 26 or newer
 - pnpm
 
 ## Getting Started
