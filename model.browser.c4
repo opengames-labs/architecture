@@ -6,7 +6,7 @@ model {
       description 'Owns the platform session (host-only cookies on play.*), navigation, lobby, chat, and admin UI.'
 
       ui = component 'Platform UI' {
-        technology 'React / React Router / i18next'
+        technology 'React / TanStack Router / i18next'
         icon tech:react
         description 'Accounts, game catalog, lobby, chat, and instance administration screens.'
       }
